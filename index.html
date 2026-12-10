@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Itinerário Formativo — Área de Tecnologia da Informação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header Institucional -->
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand">
+        <div class="inst-badge">
+          <span class="inst-dot"></span>
+          <span>Educação Profissional • Tecnologia da Informação</span>
+        </div>
+        <h1>Itinerário Formativo — Área de Tecnologia da Informação</h1>
+        <p class="subtitle">Guia sequencial de estudos: saiba o que cursar <strong>primeiro</strong>, o que fazer <strong>depois</strong> e quais especializações são <strong>livres de pré-requisito</strong>.</p>
+      </div>
+      <div class="header-stats" id="global-stats"></div>
+    </div>
+  </header>
+
+  <!-- Barra de Navegação entre Abas -->
+  <nav class="tabs-bar" aria-label="Áreas de Tecnologia">
+    <div class="container">
+      <div class="tabs-list" id="tabs-container" role="tablist"></div>
+    </div>
+  </nav>
+
+  <!-- Controles de Busca e Filtro -->
+  <section class="controls-section">
+    <div class="container controls-grid">
+      <div class="search-box">
+        <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-input" placeholder="Buscar curso, tecnologia (ex: Python, Azure, CCNA, Power BI, Técnico)..." />
+        <button id="clear-search" class="clear-btn" title="Limpar busca" hidden>&times;</button>
+      </div>
+
+      <div class="filter-group">
+        <label for="level-filter">Tipo / Nível:</label>
+        <select id="level-filter">
+          <option value="all">Todos os cursos</option>
+          <option value="livre">Cursos Livres / Aperfeiçoamento</option>
+          <option value="formacao">Formações / Qualificações</option>
+          <option value="tecnico">Cursos Técnicos (1000h - 1200h)</option>
+          <option value="certificacao">Preparatórios / Certificações</option>
+        </select>
+      </div>
+
+      <div class="view-toggle">
+        <button id="btn-view-area" class="toggle-btn active" data-mode="area">Aba Selecionada</button>
+        <button id="btn-view-all" class="toggle-btn" data-mode="all">Todas as Áreas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conteúdo Principal -->
+  <main class="container main-content">
+    <!-- Banner da Área Ativa -->
+    <section class="area-banner" id="area-banner"></section>
+
+    <!-- Legenda Pedagógica de Ordem -->
+    <div class="legend-bar">
+      <div class="legend-group">
+        <span class="legend-title">Como ler a ordem:</span>
+        <span class="flow-pill pill-seq">➔ Sequencial (Faça na ordem 1º, 2º, 3º...)</span>
+        <span class="flow-pill pill-flex">✦ Módulo Flexível (Independe da ordem)</span>
+      </div>
+      <div class="legend-group">
+        <span class="badge badge-livre">Curso Livre</span>
+        <span class="badge badge-formacao">Formação</span>
+        <span class="badge badge-tecnico">Técnico</span>
+        <span class="badge badge-certificacao">Certificação</span>
+      </div>
+    </div>
+
+    <!-- Container das Trilhas -->
+    <div id="tracks-container" class="tracks-wrapper"></div>
+  </main>
+
+  <!-- Botão Flutuante Plano de Estudos -->
+  <button class="planner-fab" id="planner-fab" aria-label="Abrir meu plano de estudos">
+    <span>Meu Plano de Estudos</span>
+    <span class="fab-count" id="fab-count">0</span>
+  </button>
+
+  <!-- Gaveta Lateral do Plano de Estudos -->
+  <aside class="planner-drawer" id="planner-drawer" aria-hidden="true">
+    <div class="planner-header">
+      <div>
+        <h2>Meu Itinerário Personalizado</h2>
+        <p>Os cursos são ordenados automaticamente na sequência recomendada</p>
+      </div>
+      <button class="close-drawer" id="close-drawer" aria-label="Fechar painel">&times;</button>
+    </div>
+
+    <div class="planner-student-box">
+      <label for="student-name-input">Nome do(a) Estudante (opcional para o PDF):</label>
+      <input type="text" id="student-name-input" placeholder="Digite seu nome completo..." />
+    </div>
+
+    <div class="planner-summary">
+      <div class="summary-card">
+        <span class="summary-label">Cursos Selecionados</span>
+        <strong class="summary-value" id="plan-total-courses">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Carga Horária Estimada</span>
+        <strong class="summary-value" id="plan-total-hours">0h</strong>
+      </div>
+    </div>
+
+    <div class="planner-list" id="planner-list">
+      <p class="empty-plan">Nenhum curso selecionado ainda. Clique nos cards das trilhas para montar seu itinerário.</p>
+    </div>
+
+    <div class="planner-footer">
+      <button id="btn-clear-plan" class="btn-secondary" title="Remover todos os cursos">Limpar</button>
+      <button id="btn-export-plan" class="btn-outline" title="Copiar roteiro em texto">Copiar Texto</button>
+      <button id="btn-pdf-plan" class="btn-primary" title="Gerar documento PDF do plano de estudos">📄 Gerar PDF</button>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+  <!-- Área dedicada para impressão / geração de PDF limpo -->
+  <section id="print-area" class="print-only" aria-hidden="true"></section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Sugestão de Itinerário Formativo — Área de Tecnologia da Informação</p>
+      <p class="footer-note">As trilhas sequenciais indicam a progressão pedagógica recomendada; blocos flexíveis podem ser cursados em qualquer momento conforme seu objetivo.</p>
+      <p class="footer-author">
+        Desenvolvido por <strong>Ana Claudia (Kau Cunha)</strong> •
+        <a href="https://www.linkedin.com/in/kaucunha/" target="_blank" rel="noopener noreferrer">linkedin.com/in/kaucunha</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
